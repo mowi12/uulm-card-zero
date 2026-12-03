@@ -4,6 +4,10 @@
 
 # UUlm Card Zero
 
+[![CI](https://github.com/mowi12/uulm-card-zero/actions/workflows/ci.yml/badge.svg)](https://github.com/mowi12/uulm-card-zero/actions/workflows/ci.yml)
+[![Compatibility](https://github.com/mowi12/uulm-card-zero/actions/workflows/compat.yml/badge.svg)](https://github.com/mowi12/uulm-card-zero/actions/workflows/compat.yml)
+[![License](https://img.shields.io/github/license/mowi12/uulm-card-zero)](LICENSE)
+
 A [Flipper Zero](https://flipperzero.one) app that reads the Ulm University student card and shows
 the current balance, the last transaction and card details. The card is only read, never written.
 
