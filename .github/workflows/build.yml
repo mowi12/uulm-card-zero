@@ -1,0 +1,30 @@
+name: Build
+
+# Reusable: builds the app against one firmware SDK and uploads the .fap
+on:
+  workflow_call:
+    inputs:
+      sdk-channel:
+        type: string
+        default: release
+      sdk-index-url:
+        type: string
+        default: ""
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with ufbt
+        id: build
+        uses: flipperdevices/flipperzero-ufbt-action@v0.1.4
+        with:
+          sdk-channel: ${{ inputs.sdk-channel }}
+          sdk-index-url: ${{ inputs.sdk-index-url }}
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: uulm_card_zero-${{ steps.build.outputs.suffix }}
+          path: ${{ steps.build.outputs.fap-artifacts }}

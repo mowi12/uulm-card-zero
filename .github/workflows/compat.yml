@@ -1,0 +1,30 @@
+name: Compatibility
+
+# Builds against firmware the app is not primarily developed for. Kept
+# separate from CI so its badge shows community firmware status on its own.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: official dev
+            sdk-channel: dev
+          - name: Momentum
+            sdk-index-url: https://up.momentum-fw.dev/firmware/directory.json
+            sdk-channel: release
+          - name: Unleashed
+            sdk-index-url: https://up.unleashedflip.com/directory.json
+            sdk-channel: release
+    uses: ./.github/workflows/build.yml
+    with:
+      sdk-channel: ${{ matrix.sdk-channel }}
+      sdk-index-url: ${{ matrix.sdk-index-url || '' }}
