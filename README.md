@@ -60,3 +60,7 @@ ufbt launch     # build and run on the device
 
 The purse location and the meaning of the limited credit value were documented by
 [MensaGuthaben-iOS](https://github.com/schorschii/MensaGuthaben-iOS).
+
+## License
+
+[GNU General Public License v3.0](LICENSE)
