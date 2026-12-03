@@ -1,83 +1,62 @@
-# skeleton_app
-You can use this application as a starting point for creating your own application.  It contains the skeleton framework to get an application running on the Flipper Zero.
+<p align="center">
+  <img src="docs/logo.png" alt="UUlm Card Zero logo" width="160">
+</p>
 
-Please let me know any feedback! 
-- Discord - https://discord.com/invite/NsjCvqwPAd  (@CodeAllNight)
-- YouTube - https://youtube.com/@MrDerekJamison/playlists
-- GitHub - https://github.com/jamisonderek/flipper-zero-tutorials
-- Wiki - https://github.com/jamisonderek/flipper-zero-tutorials/wiki
+# UUlm Card Zero
 
-## Overview
+A [Flipper Zero](https://flipperzero.one) app that reads the Ulm University student card and shows
+the current balance, the last transaction and card details. The card is only read, never written.
 
-This application has three submenu items:
-* Config
-* Play
-* About
+## Usage
 
-## Config
-The "Config" menu item currently has 2 settings.  The first setting has a selection of 3 options (and demonstrates how the numeric values associated with them don't have to be sequential.)  The other setting has a text field which is set by clicking OK while selecting the setting (depending on your application, you may want to do something else when an item is clicked, like bring up a hex selector.)
+Open **Apps → NFC → UUlm Card Zero**, select **Read Card** and hold the card to the back of the
+Flipper. **More** shows card details, **Retry** reads again.
 
-## Play
-The "Play" screen is where you would put your primary application.  The current implementation renders some data.  When Left/Right buttons are clicked the value of x changes and the icon moves left/right.  Up/Down buttons don't do anything in our implementation.  As soon as the OK button is pressed, a tone is made based on the value of x.  Pressing the back button goes back to the menu.
+## Installation
 
-## About
+With the Flipper connected via USB and qFlipper closed:
 
-The "About" menu item contains information about your application, so people know what to do with it & how to contact you.
+```sh
+pipx install ufbt
+ufbt update   # SDK for the official release firmware
+ufbt launch   # build, install and start
+```
 
-## Modifying the project
+Tested on official firmware 1.5.1.
 
-### application.fam
+## How it works
 
-Set the `appid` to a unique value for your application. This should be lowercase letters, numbers, and underscores. Your icons header file will be impacted by this change (in app.c).
+The card is a MIFARE DESFire EV1 with its purse in application `5F8415`:
 
-Set the `name` to the name to dispay in the UI when selecting an application to load.
+| File | Type  | Content                                                   |
+|------|-------|-----------------------------------------------------------|
+| 0    | data  | Currency and decimals, e.g. `EUR` + `03`                  |
+| 1    | value | Balance in thousandths; *limited credit* = last amount    |
 
-Set the `entry_point` to the name of the method in your app.c file, that should get executed when your application is selected to be run. This method should take a (void\*) input parameter and return a uint32_t status code.
+Many other German student cards use the same layout.
 
-For most applications a 4K `stack_size` should be a good default.
+## Architecture
 
-Make sure `fap_icon` is the name of the PNG file with your 10x10 pixel icon that should be displayed when selecting your application.
+```
+scenes/   UI, one SceneManager scene per screen         (Flipper GUI)
+nfc/      CardScanner: ISO 14443-4A poller → transport  (Flipper NFC)
+card/     Card reader, purse profiles, formatting       (plain C)
+desfire/  DESFire client over a transport interface     (plain C)
+tests/    Host unit tests with a scripted card
+```
 
-The `fap_category` is the category that your application is mostly related to. If your primary purpose is not GPIO then change this category. This will determine what folder it is in when starting, as well as where people will locate your application in the Hub mobile app.
+Only `scenes/` and `nfc/` depend on the Flipper SDK; everything below is plain C and unit tested.
+Another card system with a value file purse is one new entry in `purse_profiles`.
 
-### app.png
+## Development
 
-This is a 10x10 PNG icon to display when selecting your application. If you want to rename this file to something other than `app.png`, be sure to also edit the application.fam `fap_icon` value.
+```sh
+make -C tests   # host unit tests
+ufbt format     # clang-format
+ufbt launch     # build and run on the device
+```
 
-### app.c
+## Credits
 
-#### Icons file
-
-Replace `my_app_id_42_icons.h` with your `appid`\_icons.h (based on the you set in application.fam)
-
-#### TAG value
-
-Change the #define TAG to be the name of the application to appear in log messages.
-
-#### BACKLIGHT_ALWAYS_ON
-
-Remove the `#define BACKLIGHT_ALWAYS_ON` statement if you don't want the backlight to automatically turn off after some duration.
-
-#### MyApp and my_app
-
-Replace all occurances of `MyApp` and `my_app_` with the name of your application.
-
-#### FlipTheWorld
-
-Replace `"Play"` with the action you want for your main applicaiton.
-
-#### "This is a sample application"
-
-Replace the about text in your application. Search for `This is a sample application`. You can use '\n' to force a newline.
-
-#### my_app_view_draw_callback
-
-Change the code in `..._view_draw_callback` to draw the primary screen for your application.
-
-#### my_app_view_input_callback
-
-Change the code in `..._view_input_callback` to handle user input in the primary screen for your application.
-
-#### setting_1_values
-
-Make sure the number of items in `setting_1_values` and `setting_1_names` is the same length. Change these settings to whatever values makes sense for your user to configure. You may also want to change `"Setting 1"` to be a more descriptive name for the setting and perhaps update the variable names as well.
+The purse location and the meaning of the limited credit value were documented by
+[MensaGuthaben-iOS](https://github.com/schorschii/MensaGuthaben-iOS).
