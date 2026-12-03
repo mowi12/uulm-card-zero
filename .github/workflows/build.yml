@@ -10,11 +10,17 @@ on:
       sdk-index-url:
         type: string
         default: ""
+    outputs:
+      artifact-name:
+        description: Name of the uploaded artifact holding the .fap
+        value: ${{ jobs.build.outputs.artifact-name }}
 
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    outputs:
+      artifact-name: uulm_card_zero-${{ steps.build.outputs.suffix }}
     steps:
       - uses: actions/checkout@v4
       - name: Build with ufbt
