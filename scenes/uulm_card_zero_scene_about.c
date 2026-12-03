@@ -1,6 +1,8 @@
 #include "../uulm_card_zero_i.h"
 
 static const char* const uulm_card_zero_about_text = "\e#UUlm Card Zero\n"
+                                                     "Version " FAP_VERSION "\n"
+                                                     "\n"
                                                      "Shows balance, last\n"
                                                      "transaction and details\n"
                                                      "of the Ulm University\n"
