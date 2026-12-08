@@ -4,7 +4,7 @@
 
 # UUlm Card Zero
 
-[![Apps Catalog](https://img.shields.io/badge/Apps%20Catalog-in%20review-orange?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMiAxaDF2MWgtMXpNNyAxaDF2MWgtMXpNMiAyaDJ2MWgtMnpNNiAyaDJ2MWgtMnpNMiAzaDJ2MWgtMnpNNiAzaDJ2MWgtMnpNMiA0aDJ2MWgtMnpNNiA0aDJ2MWgtMnpNMiA1aDJ2MWgtMnpNNiA1aDJ2MWgtMnpNMiA2aDJ2MWgtMnpNNiA2aDJ2MWgtMnpNMiA3aDZ2MWgtNnpNMyA4aDR2MWgtNHoiLz48L3N2Zz4%3D)](https://github.com/flipperdevices/flipper-application-catalog/pull/1450)
+[![Apps Catalog](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcatalog.flipperzero.one%2Fapi%2Fv0%2Fapplication%2Fuulm_card_zero&query=%24.current_version.version&prefix=v&label=Apps%20Catalog&color=orange&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMiAxaDF2MWgtMXpNNyAxaDF2MWgtMXpNMiAyaDJ2MWgtMnpNNiAyaDJ2MWgtMnpNMiAzaDJ2MWgtMnpNNiAzaDJ2MWgtMnpNMiA0aDJ2MWgtMnpNNiA0aDJ2MWgtMnpNMiA1aDJ2MWgtMnpNNiA1aDJ2MWgtMnpNMiA2aDJ2MWgtMnpNNiA2aDJ2MWgtMnpNMiA3aDZ2MWgtNnpNMyA4aDR2MWgtNHoiLz48L3N2Zz4%3D)](https://lab.flipper.net/apps/uulm_card_zero)
 [![Release](https://img.shields.io/github/v/release/mowi12/uulm-card-zero)](https://github.com/mowi12/uulm-card-zero/releases/latest)
 [![CI](https://github.com/mowi12/uulm-card-zero/actions/workflows/ci.yml/badge.svg)](https://github.com/mowi12/uulm-card-zero/actions/workflows/ci.yml)
 [![Compatibility](https://github.com/mowi12/uulm-card-zero/actions/workflows/compat.yml/badge.svg)](https://github.com/mowi12/uulm-card-zero/actions/workflows/compat.yml)
@@ -20,10 +20,12 @@ Flipper. **More** shows card details, **Retry** reads again.
 
 ## Installation
 
-Download the `.fap` from the [latest release](https://github.com/mowi12/uulm-card-zero/releases/latest)
-and copy it to `/ext/apps/NFC/` with qFlipper. The app is
-[in review](https://github.com/flipperdevices/flipper-application-catalog/pull/1450) for the Flipper
-Apps Catalog.
+Install the app from the [Flipper Apps Catalog](https://lab.flipper.net/apps/uulm_card_zero) via
+Flipper Lab or the Flipper mobile app.
+
+Alternatively, download the `.fap` from the
+[latest release](https://github.com/mowi12/uulm-card-zero/releases/latest) and copy it to
+`/ext/apps/NFC/` with qFlipper.
 
 To build it yourself, with the Flipper connected via USB and qFlipper closed:
 
